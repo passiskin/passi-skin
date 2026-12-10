@@ -18,9 +18,6 @@ const TIKTOK_URL = "https://www.tiktok.com/@passiskin";
 // Pinterest usernames can't contain dots, so copy your real profile link and paste it here.
 const PINTEREST_URL = "https://www.pinterest.com/passiskin";
 
-// How many free spots are in the test round.
-const FREE_SPOTS = 10;
-
 // ---------------------------------------------------------------
 
 const formReady = TALLY_FORM_URL.startsWith("https://");
@@ -259,7 +256,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-4 text-sm text-muted">
-              Free for our first {FREE_SPOTS} testers. No new products to buy.
+              Free while we&apos;re in early access. No new products to buy.
             </p>
           </div>
           <RoutineCard />
@@ -316,15 +313,16 @@ export default function Home() {
         <section id="free-plan" className="scroll-mt-8 px-6 pb-24">
           <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-gradient-to-br from-blush to-sand px-8 py-14 text-center sm:px-16">
             <p className="text-sm uppercase tracking-[0.25em] text-rose-dark">
-              Early tester spots
+              Now open
             </p>
             <h2 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
-              Get your routine plan, made by hand, free.
+              Early access: your routine, planned by hand, free.
             </h2>
             <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink/75">
-              We&apos;re building Passi with real shelves. Our first{" "}
-              {FREE_SPOTS} testers get a personal routine plan, written for
-              their products and their skin, in exchange for honest feedback.
+              We&apos;re building Passi with real shelves. Early testers get a
+              personal routine plan, written for their products and their skin,
+              in exchange for honest feedback. The Passi app is on its way, free
+              to start.
             </p>
             <ul className="mx-auto mt-8 inline-flex flex-col gap-2 text-left text-ink">
               {includes.map((item) => (
