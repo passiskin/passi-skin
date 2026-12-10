@@ -60,17 +60,47 @@ const steps = [
   },
 ];
 
-const amSteps = ["Gentle cleanser", "Vitamin C serum", "Moisturizer", "SPF 50"];
-const pmSteps = ["Oil cleanser", "Gentle cleanser", "Retinol (Mon, Thu)", "Night cream"];
+// The sample routine shown in the hero card.
+// "note" = how that step changes by day, weather or skin.
+type RoutineStep = { name: string; note?: string };
 
+const amSteps: RoutineStep[] = [
+  { name: "Gentle cleanser", note: "Water rinse on dry mornings" },
+  { name: "Hydrating toner" },
+  { name: "Vitamin C serum", note: "Niacinamide on sensitive days" },
+  { name: "Hyaluronic serum" },
+  { name: "Eye cream" },
+  { name: "Moisturizer", note: "Gel if humid, cream if cold" },
+  { name: "SPF 50" },
+];
+
+const pmSteps: RoutineStep[] = [
+  { name: "Cleansing balm", note: "Makeup days only" },
+  { name: "Gentle cleanser" },
+  { name: "Essence" },
+  { name: "Tonight's treatment", note: "Rotates, see below" },
+  { name: "Peptide serum" },
+  { name: "Eye cream" },
+  { name: "Night cream" },
+  { name: "Face oil", note: "Cold, dry nights" },
+];
+
+// "Tonight's treatment" for each day of the week.
 const week = [
   { day: "M", label: "Retinol" },
-  { day: "T", label: "Rest" },
+  { day: "T", label: "Recover" },
   { day: "W", label: "Exfoliate" },
   { day: "T", label: "Retinol" },
-  { day: "F", label: "Mask" },
-  { day: "S", label: "Rest" },
-  { day: "S", label: "Exfoliate" },
+  { day: "F", label: "Recover" },
+  { day: "S", label: "Mask" },
+  { day: "S", label: "Recover" },
+];
+
+// How the routine adapts.
+const adjustments = [
+  "Humid: lighter layers",
+  "Cold & dry: add oil",
+  "Irritated: skip actives",
 ];
 
 const includes = [
@@ -91,7 +121,7 @@ function CtaButton({ className = "" }: { className?: string }) {
   );
 }
 
-function StepList({ label, items }: { label: string; items: string[] }) {
+function StepList({ label, items }: { label: string; items: RoutineStep[] }) {
   return (
     <div>
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-rose">
@@ -99,11 +129,18 @@ function StepList({ label, items }: { label: string; items: string[] }) {
       </p>
       <ol className="mt-3 space-y-2">
         {items.map((s, i) => (
-          <li key={s} className="flex items-start gap-2 text-sm text-ink">
+          <li key={s.name} className="flex items-start gap-2 text-sm text-ink">
             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blush text-[11px] text-rose-dark">
               {i + 1}
             </span>
-            {s}
+            <span className="leading-snug">
+              {s.name}
+              {s.note && (
+                <span className="block text-[11px] italic leading-tight text-rose">
+                  {s.note}
+                </span>
+              )}
+            </span>
           </li>
         ))}
       </ol>
@@ -114,17 +151,17 @@ function StepList({ label, items }: { label: string; items: string[] }) {
 // The sample routine card shown next to the headline.
 function RoutineCard() {
   return (
-    <div className="relative isolate mx-auto w-full max-w-sm">
+    <div className="relative isolate mx-auto w-full max-w-md">
       {/* soft glow behind the card */}
       <div
         aria-hidden
         className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-blush via-sand to-cream blur-2xl"
       />
-      <div className="rounded-[2rem] border border-blush bg-white/80 p-6 shadow-[0_20px_60px_-25px_rgba(58,43,39,0.35)] backdrop-blur">
+      <div className="rounded-[2rem] border border-blush bg-white/80 p-5 shadow-[0_20px_60px_-25px_rgba(58,43,39,0.35)] backdrop-blur sm:p-6">
         <div className="flex items-center justify-between">
           <p className="font-serif text-2xl text-ink">Your routine</p>
           <span className="rounded-full bg-sand px-3 py-1 text-xs text-muted">
-            Sample
+            Sample · 17 products
           </span>
         </div>
 
@@ -133,26 +170,17 @@ function RoutineCard() {
           <StepList label="Evening" items={pmSteps} />
         </div>
 
-        <div className="mt-5 rounded-2xl bg-rose/10 px-4 py-3 text-sm text-ink">
-          <span className="font-medium text-rose-dark">Don&apos;t layer:</span>{" "}
-          retinol and your AHA toner. Use them on different nights.
-        </div>
-        <div className="mt-2 rounded-2xl bg-sage/20 px-4 py-3 text-sm text-ink">
-          <span className="font-medium">Doubled up:</span> two serums with
-          niacinamide. Finish one before opening the other.
-        </div>
-
         <div className="mt-5">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
-            This week
+            Tonight&apos;s treatment
           </p>
-          <div className="mt-2 grid grid-cols-7 gap-1.5">
+          <div className="mt-2 grid grid-cols-7 gap-1">
             {week.map((d, i) => (
               <div
                 key={i}
                 className={`rounded-xl py-2 text-center ${
-                  d.label === "Rest" ? "bg-sand" : "bg-blush"
-                }`}
+                  d.label === "Recover" ? "bg-sand" : "bg-blush"
+                } ${i === 0 ? "ring-1 ring-rose" : ""}`}
               >
                 <p className="text-xs font-medium text-ink">{d.day}</p>
                 <p className="mt-0.5 text-[9px] leading-tight text-muted">
@@ -161,6 +189,22 @@ function RoutineCard() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {adjustments.map((a) => (
+            <span
+              key={a}
+              className="rounded-full bg-sage/20 px-3 py-1 text-[11px] text-ink"
+            >
+              {a}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-3 rounded-2xl bg-rose/10 px-4 py-3 text-sm text-ink">
+          <span className="font-medium text-rose-dark">Don&apos;t layer:</span>{" "}
+          retinol and exfoliating acids. They get their own nights.
         </div>
       </div>
     </div>
