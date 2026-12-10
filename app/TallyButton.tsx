@@ -45,7 +45,6 @@ export default function TallyButton({
             layout: "modal",
             width: 640,
             overlay: true,
-            autoClose: 4000,
           });
         }
       }}
