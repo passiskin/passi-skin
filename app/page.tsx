@@ -1,11 +1,14 @@
 // Passi Skin landing page (passiskin.com)
+import Script from "next/script";
+import TallyButton from "./TallyButton";
+
 // ---------------------------------------------------------------
 // EDIT THESE FIRST. Everything else on the page uses them.
 // ---------------------------------------------------------------
 
 // Paste your Tally form link here once you've made it, e.g. "https://tally.so/r/abc123".
 // Until then, the "free plan" buttons send people to Instagram instead.
-const TALLY_FORM_URL = "TALLY_FORM_URL";
+const TALLY_FORM_URL = "https://tally.so/r/QoA2yA";
 
 // Your Passi Gmail address. Until you fill it in, the email link is hidden.
 const CONTACT_EMAIL = "passiskin@gmail.com";
@@ -79,14 +82,12 @@ const includes = [
 
 function CtaButton({ className = "" }: { className?: string }) {
   return (
-    <a
+    <TallyButton
       href={ctaHref}
-      target="_blank"
-      rel="noopener noreferrer"
       className={`inline-flex items-center justify-center rounded-full bg-rose px-7 py-3.5 text-base font-medium text-cream shadow-sm transition hover:bg-rose-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${className}`}
     >
       {formReady ? "Get my free routine plan" : "Message us for a free plan"}
-    </a>
+    </TallyButton>
   );
 }
 
@@ -169,6 +170,10 @@ function RoutineCard() {
 export default function Home() {
   return (
     <div className="min-h-screen bg-cream text-ink">
+      {/* Loads Tally's pop-up code so the buttons can open the form on this page */}
+      {formReady && (
+        <Script src="https://tally.so/widgets/embed.js" strategy="lazyOnload" />
+      )}
       {/* Top bar */}
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <a href="#" className="font-serif text-2xl tracking-wide text-ink">
