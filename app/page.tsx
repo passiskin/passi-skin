@@ -294,6 +294,27 @@ export default function Home() {
             </p>
           </div>
         </section>
+        {/* Why Passi */}
+        <section className="px-6 pb-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm uppercase tracking-[0.25em] text-rose">
+              Our story
+            </p>
+            <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
+              Why <span className="italic text-rose">&lsquo;Passi&rsquo;</span>?
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              <span className="italic">Passi</span> means &lsquo;steps&rsquo; in
+              Italian, a nod to my heritage and to how great skin is built: one
+              step at a time.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              I started Passi because my own shelf was full of products I
+              didn&apos;t know how to use together. Passi helps you use what you
+              already own, in the right order.
+            </p>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -304,8 +325,7 @@ export default function Home() {
               Passi <span className="italic text-rose">Skin</span>
             </p>
             <p className="mt-1 text-sm text-muted">
-              <span className="italic">Passi</span> means &ldquo;steps&rdquo; in
-              Italian.
+              Your skincare, in steps.
             </p>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted">
