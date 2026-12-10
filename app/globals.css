@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Passi Skin brand colors and fonts.
+   Use them in classes like bg-cream, text-ink, text-rose, border-blush. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #fbf7f2;
+  --color-sand: #f3ebe2;
+  --color-blush: #f2ddd5;
+  --color-rose: #b8695a;
+  --color-rose-dark: #9c5446;
+  --color-sage: #9fae97;
+  --color-ink: #3a2b27;
+  --color-muted: #7a6a64;
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
