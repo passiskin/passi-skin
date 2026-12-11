@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Two fonts: an elegant serif for headings, a clean sans for body text.
@@ -39,7 +40,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${dmSans.variable} antialiased`}
     >
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">{children} <Analytics /> </body>
     </html>
   );
 }
