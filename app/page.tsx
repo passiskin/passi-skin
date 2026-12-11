@@ -2,23 +2,20 @@
 import Script from "next/script";
 import TallyButton from "./TallyButton";
 
-// ---------------------------------------------------------------
-// EDIT THESE FIRST. Everything else on the page uses them.
-// ---------------------------------------------------------------
 
-// Paste your Tally form link here once you've made it, e.g. "https://tally.so/r/abc123".
-// Until then, the "free plan" buttons send people to Instagram instead.
+
 const TALLY_FORM_URL = "https://tally.so/r/QoA2yA";
 
-// Your Passi Gmail address. Until you fill it in, the email link is hidden.
+
 const CONTACT_EMAIL = "passiskin@gmail.com";
 
 const INSTAGRAM_URL = "https://www.instagram.com/passi.skin/";
 const TIKTOK_URL = "https://www.tiktok.com/@passiskin";
+
 // Pinterest usernames can't contain dots, so copy your real profile link and paste it here.
 const PINTEREST_URL = "https://www.pinterest.com/passiskin";
 
-// ---------------------------------------------------------------
+//======================================================================================
 
 const formReady = TALLY_FORM_URL.startsWith("https://");
 const emailReady = CONTACT_EMAIL.includes("@");
@@ -256,7 +253,7 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-4 text-sm text-muted">
-              Free while we&apos;re in early access. No new products to buy.
+              Completely free. No new products to buy.
             </p>
           </div>
           <RoutineCard />
@@ -313,16 +310,15 @@ export default function Home() {
         <section id="free-plan" className="scroll-mt-8 px-6 pb-24">
           <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-gradient-to-br from-blush to-sand px-8 py-14 text-center sm:px-16">
             <p className="text-sm uppercase tracking-[0.25em] text-rose-dark">
-              Now open
+              Completely free
             </p>
             <h2 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
-              Early access: your routine, planned by hand, free.
+              Your routine, planned by hand.
             </h2>
             <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink/75">
-              We&apos;re building Passi with real shelves. Early testers get a
-              personal routine plan, written for their products and their skin,
-              in exchange for honest feedback. The Passi app is on its way, free
-              to start.
+              We&apos;re building Passi with real shelves. Send us yours and get
+              a personal routine plan, written for your products and your skin.
+              It&apos;s free. All we ask is honest feedback.
             </p>
             <ul className="mx-auto mt-8 inline-flex flex-col gap-2 text-left text-ink">
               {includes.map((item) => (
